@@ -21,11 +21,7 @@
   --burgundy:#793b4a;
 }
 
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
+* { margin:0; padding:0; box-sizing:border-box; }
 
 body {
   background:var(--cream);
@@ -35,7 +31,7 @@ body {
 
 button,input,textarea,select { font:inherit; }
 button { cursor:pointer; }
-img { max-width:100%;display:block; }
+img { max-width:100%; display:block; }
 
 header {
   background:rgba(255,250,245,.97);
@@ -100,9 +96,7 @@ header {
 }
 
 .nav button:hover,
-.nav button.active {
-  color:var(--rose);
-}
+.nav button.active { color:var(--rose); }
 
 .cart-nav {
   background:var(--burgundy)!important;
@@ -119,15 +113,8 @@ header {
   font-size:27px;
 }
 
-.page {
-  display:none;
-  min-height:75vh;
-}
-
-.page.active {
-  display:block;
-  animation:fade .3s ease;
-}
+.page { display:none; min-height:75vh; }
+.page.active { display:block; animation:fade .3s ease; }
 
 @keyframes fade {
   from {opacity:0;transform:translateY(7px);}
@@ -478,6 +465,11 @@ header {
   color:white;
 }
 
+.pagination button:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+}
+
 .empty-message {
   text-align:center;
   padding:45px 10px;
@@ -673,9 +665,7 @@ header {
 
 .checkout-box input:focus,
 .checkout-box textarea:focus,
-.checkout-box select:focus {
-  border-color:var(--rose);
-}
+.checkout-box select:focus { border-color:var(--rose); }
 
 .checkout-box textarea {
   resize:vertical;
@@ -809,11 +799,9 @@ footer button {
   .hero,
   .home-about,
   .about-hero,
-  .cart-layout {
-    grid-template-columns:1fr;
-  }
+  .cart-layout { grid-template-columns:1fr; }
 
-  .hero { gap:25px;padding-top:30px; }
+  .hero { gap:25px; padding-top:30px; }
 
   .hero-image,
   .hero-image img {
@@ -822,9 +810,7 @@ footer button {
   }
 
   .signature-grid,
-  .menu-grid {
-    grid-template-columns:repeat(2,1fr);
-  }
+  .menu-grid { grid-template-columns:repeat(2,1fr); }
 
   .signature-top {
     align-items:start;
@@ -837,9 +823,8 @@ footer button {
 
 @media(max-width:520px) {
   .container { padding:45px 5%; }
-
   .brand-name { font-size:20px; }
-  .brand img { width:42px;height:42px; }
+  .brand img { width:42px; height:42px; }
 
   .signature-grid,
   .menu-grid {
@@ -866,7 +851,7 @@ footer button {
     gap:9px;
   }
 
-  .cart-item img { width:60px;height:60px; }
+  .cart-item img { width:60px; height:60px; }
   .cart-item h4 { font-size:14px; }
 
   .footer-inner { grid-template-columns:1fr; }
@@ -895,9 +880,7 @@ footer button {
   .receipt-actions,
   header,
   footer,
-  .receipt-page-heading {
-    display:none!important;
-  }
+  .receipt-page-heading { display:none!important; }
 
   .receipt {
     border:0;
@@ -913,7 +896,8 @@ footer button {
 <header>
   <div class="header-inner">
     <a class="brand" href="#" onclick="showPage('home');return false;">
-      <img src="./image/logo.png" alt="Hapag Lokal Logo">
+      <img src="./image/logo.png" alt="Hapag Lokal Logo"
+           onerror="this.style.display='none'">
       <div class="brand-name">
         Hapag Lokal
         <small>Sarap na Hindi Nakakaumay.</small>
@@ -956,7 +940,7 @@ footer button {
     <div class="hero-image">
       <img src="./image/pork%20adobo%20with%20rice.jpg"
            alt="Pork Adobo with Rice"
-           onerror="this.onerror=null;this.src='./image/pork%20adobo%20with%20rice.jpg'">
+           onerror="useFallbackImage(this)">
       <div class="hero-note">Made with love, served with joy ♡</div>
     </div>
   </section>
@@ -1003,7 +987,7 @@ footer button {
   <section class="container home-about">
     <img src="./image/chicken%20inasal%20with%20rice.jpg"
          alt="Chicken Inasal with Rice"
-         onerror="this.onerror=null;this.src='./image/pork%20adobo%20with%20rice.jpg'">
+         onerror="useFallbackImage(this)">
 
     <div>
       <div class="eyebrow">More than just a meal</div>
@@ -1072,7 +1056,7 @@ footer button {
 
       <img src="./image/chicken%20inasal%20with%20rice.jpg"
            alt="Chicken Inasal with Rice"
-           onerror="this.onerror=null;this.src='./image/pork%20adobo%20with%20rice.jpg'">
+           onerror="useFallbackImage(this)">
     </div>
   </section>
 
@@ -1232,6 +1216,15 @@ footer button {
 </footer>
 
 <script>
+
+/* IMAGE FIX */
+
+const FALLBACK_IMAGE = "./image/chicken%20inasal%20with%20rice.jpg";
+
+function useFallbackImage(img) {
+  img.onerror = null;
+  img.src = FALLBACK_IMAGE;
+}
 
 /* MENU DATA */
 
@@ -1417,12 +1410,15 @@ function foodImage(name) {
   return "./image/" + encodeURIComponent(name + ".jpg");
 }
 
+/* ALL FOOD IMAGES USE CHICKEN INASAL AS FALLBACK */
+
 function imageHTML(item) {
   return `
     <img
       src="${foodImage(item.image)}"
       alt="${escapeHTML(item.name)}"
-      onerror="this.onerror=null;this.src='./image/pork%20adobo%20with%20rice.jpg'">
+      loading="lazy"
+      onerror="useFallbackImage(this)">
   `;
 }
 
