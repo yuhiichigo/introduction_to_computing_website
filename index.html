@@ -1406,19 +1406,33 @@ function escapeHTML(value) {
   });
 }
 
-function foodImage(name) {
-  return "./image/" + encodeURIComponent(name + ".jpg");
-}
+function foodImage(category) {
+  const photos = {
+    "Combo Meals":
+      "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&q=85",
 
-/* ALL FOOD IMAGES USE CHICKEN INASAL AS FALLBACK */
+    "Main Dishes":
+      "https://images.unsplash.com/photo-1547592180-85f173990554?w=800&q=85",
+
+    "Rice":
+      "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=800&q=85",
+
+    "Drinks":
+      "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=800&q=85",
+
+    "Desserts":
+      "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800&q=85"
+  };
+
+  return photos[category] || photos["Main Dishes"];
+}
 
 function imageHTML(item) {
   return `
     <img
-      src="${foodImage(item.image)}"
+      src="${foodImage(item.category)}"
       alt="${escapeHTML(item.name)}"
-      loading="lazy"
-      onerror="useFallbackImage(this)">
+      loading="lazy">
   `;
 }
 
