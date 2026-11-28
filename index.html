@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,24 +27,15 @@
   box-sizing:border-box;
 }
 
-html { scroll-behavior:smooth; }
-
 body {
   background:var(--cream);
   color:var(--dark);
   font-family:'DM Sans',sans-serif;
 }
 
-button,input,textarea,select {
-  font:inherit;
-}
-
+button,input,textarea,select { font:inherit; }
 button { cursor:pointer; }
-
-img {
-  max-width:100%;
-  display:block;
-}
+img { max-width:100%;display:block; }
 
 header {
   background:rgba(255,250,245,.97);
@@ -105,7 +97,6 @@ header {
   color:var(--dark);
   font-size:13px;
   font-weight:700;
-  transition:.2s;
 }
 
 .nav button:hover,
@@ -195,9 +186,7 @@ header {
   color:var(--burgundy);
 }
 
-.btn-outline:hover {
-  color:white;
-}
+.btn-outline:hover { color:white; }
 
 .hero {
   max-width:1250px;
@@ -209,9 +198,7 @@ header {
   gap:45px;
 }
 
-.hero-copy {
-  padding:20px 0;
-}
+.hero-copy { padding:20px 0; }
 
 .hero h1 {
   font-family:'Playfair Display',serif;
@@ -308,9 +295,7 @@ header {
   background:#f5e6e8;
 }
 
-.food-info {
-  padding:18px;
-}
+.food-info { padding:18px; }
 
 .food-category {
   color:var(--rose);
@@ -382,9 +367,7 @@ header {
   margin-bottom:9px;
 }
 
-.category-tile strong {
-  font-size:12px;
-}
+.category-tile strong { font-size:12px; }
 
 .home-about {
   display:grid;
@@ -438,9 +421,7 @@ header {
   outline:none;
 }
 
-.search-box:focus {
-  border-color:var(--rose);
-}
+.search-box:focus { border-color:var(--rose); }
 
 .filter-list {
   display:flex;
@@ -504,7 +485,7 @@ header {
   grid-column:1/-1;
 }
 
-/* ABOUT AND CONTACT */
+/* ABOUT */
 
 .about-hero {
   display:grid;
@@ -538,6 +519,8 @@ header {
   max-width:800px;
   margin:auto;
 }
+
+/* CONTACT */
 
 .contact-grid {
   display:grid;
@@ -599,9 +582,7 @@ header {
   border-bottom:1px solid var(--line);
 }
 
-.cart-item:last-child {
-  border-bottom:0;
-}
+.cart-item:last-child { border-bottom:0; }
 
 .cart-item img {
   width:75px;
@@ -617,9 +598,7 @@ header {
   margin-bottom:5px;
 }
 
-.cart-item small {
-  color:var(--muted);
-}
+.cart-item small { color:var(--muted); }
 
 .quantity {
   display:flex;
@@ -646,9 +625,7 @@ header {
   margin-top:5px;
 }
 
-.summary-box {
-  margin-bottom:18px;
-}
+.summary-box { margin-bottom:18px; }
 
 .summary-box h3,
 .checkout-box h3 {
@@ -710,9 +687,7 @@ header {
   margin-top:17px;
 }
 
-#addressField {
-  display:none;
-}
+#addressField { display:none; }
 
 /* RECEIPT */
 
@@ -758,6 +733,8 @@ header {
   flex-wrap:wrap;
   margin:20px 0;
 }
+
+/* FOOTER */
 
 footer {
   background:var(--dark);
@@ -806,6 +783,8 @@ footer button {
   font-size:11px;
 }
 
+/* RESPONSIVE */
+
 @media(max-width:800px) {
   .hamburger { display:block; }
 
@@ -824,9 +803,7 @@ footer button {
   }
 
   .nav.show { display:flex; }
-
   .nav button { text-align:left; }
-
   .cart-nav { text-align:center!important; }
 
   .hero,
@@ -836,18 +813,25 @@ footer button {
     grid-template-columns:1fr;
   }
 
-  .hero { gap:25px; padding-top:30px; }
+  .hero { gap:25px;padding-top:30px; }
 
   .hero-image,
-  .hero-image img { min-height:300px;height:330px; }
+  .hero-image img {
+    min-height:300px;
+    height:330px;
+  }
 
   .signature-grid,
-  .menu-grid { grid-template-columns:repeat(2,1fr); }
+  .menu-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
 
-  .signature-top { align-items:start;flex-direction:column; }
+  .signature-top {
+    align-items:start;
+    flex-direction:column;
+  }
 
   .footer-inner { grid-template-columns:1fr 1fr; }
-
   .footer-inner > div:first-child { grid-column:1/-1; }
 }
 
@@ -855,39 +839,43 @@ footer button {
   .container { padding:45px 5%; }
 
   .brand-name { font-size:20px; }
-
   .brand img { width:42px;height:42px; }
 
   .signature-grid,
-  .menu-grid { grid-template-columns:1fr 1fr;gap:10px; }
+  .menu-grid {
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
 
   .food-card img { height:135px; }
-
   .food-info { padding:12px; }
-
   .food-info h3 { font-size:15px; }
-
   .food-category { font-size:8px; }
 
-  .food-bottom { align-items:flex-start;flex-direction:column; }
+  .food-bottom {
+    align-items:flex-start;
+    flex-direction:column;
+  }
 
   .add-btn { width:100%; }
-
   .home-categories { grid-template-columns:repeat(2,1fr); }
-
   .contact-grid { grid-template-columns:1fr; }
 
-  .cart-item { grid-template-columns:60px 1fr auto;gap:9px; }
+  .cart-item {
+    grid-template-columns:60px 1fr auto;
+    gap:9px;
+  }
 
   .cart-item img { width:60px;height:60px; }
-
   .cart-item h4 { font-size:14px; }
 
   .footer-inner { grid-template-columns:1fr; }
-
   .footer-inner > div:first-child { grid-column:auto; }
 
-  .receipt { padding:20px; margin:20px 5%; }
+  .receipt {
+    padding:20px;
+    margin:20px 5%;
+  }
 }
 
 @media print {
@@ -907,7 +895,9 @@ footer button {
   .receipt-actions,
   header,
   footer,
-  .receipt-page-heading { display:none!important; }
+  .receipt-page-heading {
+    display:none!important;
+  }
 
   .receipt {
     border:0;
@@ -923,7 +913,7 @@ footer button {
 <header>
   <div class="header-inner">
     <a class="brand" href="#" onclick="showPage('home');return false;">
-      <img src="logo.png" alt="Hapag Lokal Logo">
+      <img src="./image/logo.png" alt="Hapag Lokal Logo">
       <div class="brand-name">
         Hapag Lokal
         <small>Sarap na Hindi Nakakaumay.</small>
@@ -937,12 +927,15 @@ footer button {
       <button data-page="menu" onclick="showPage('menu')">Menu</button>
       <button data-page="about" onclick="showPage('about')">About</button>
       <button data-page="contact" onclick="showPage('contact')">Contact</button>
-      <button class="cart-nav" data-page="cart" onclick="showPage('cart')">Cart (<span id="cartCount">0</span>)</button>
+      <button class="cart-nav" data-page="cart" onclick="showPage('cart')">
+        Cart (<span id="cartCount">0</span>)
+      </button>
     </nav>
   </div>
 </header>
 
 <!-- HOME PAGE -->
+
 <main id="home" class="page active">
 
   <section class="hero">
@@ -953,6 +946,7 @@ footer button {
         Everyday Filipino favorites, freshly prepared and served with
         the warmth of a home-cooked meal. Tara, kain tayo!
       </p>
+
       <div class="hero-buttons">
         <button class="btn" onclick="showPage('menu')">Explore Our Menu →</button>
         <button class="btn btn-outline" onclick="showPage('about')">Our Story</button>
@@ -960,9 +954,9 @@ footer button {
     </div>
 
     <div class="hero-image">
-      <img src="pork adobo with rice.jpg"
+      <img src="./image/pork%20adobo%20with%20rice.jpg"
            alt="Pork Adobo with Rice"
-           onerror="this.onerror=null;this.src='./image/filipino food.jpg'">
+           onerror="this.onerror=null;this.src='./image/pork%20adobo%20with%20rice.jpg'">
       <div class="hero-note">Made with love, served with joy ♡</div>
     </div>
   </section>
@@ -1007,15 +1001,17 @@ footer button {
   </section>
 
   <section class="container home-about">
-    <img src="chicken inasal.jpg" alt="Chicken Inasal">
+    <img src="./image/chicken%20inasal%20with%20rice.jpg"
+         alt="Chicken Inasal with Rice"
+         onerror="this.onerror=null;this.src='./image/pork%20adobo%20with%20rice.jpg'">
+
     <div>
       <div class="eyebrow">More than just a meal</div>
       <h2 class="section-heading">A familiar taste, a happy place.</h2>
       <p>
-        At Hapag Lokal, we believe good food doesn't need to be fancy.
-        It just needs to be delicious, comforting, and made with care.
-        Whether you're stopping by for lunch or sharing a meal with
-        someone special, there's always a place for you at our table.
+        Hapag Lokal brings you the familiar taste of Filipino favorites,
+        serving comforting meals that make every dining experience
+        feel like home.
       </p>
       <button class="btn" onclick="showPage('about')">Get to Know Us →</button>
     </div>
@@ -1024,6 +1020,7 @@ footer button {
 </main>
 
 <!-- MENU PAGE -->
+
 <main id="menu" class="page">
   <section class="menu-banner">
     <div class="eyebrow">Freshly prepared, always satisfying</div>
@@ -1044,29 +1041,38 @@ footer button {
 </main>
 
 <!-- ABOUT PAGE -->
+
 <main id="about" class="page">
   <section class="container">
     <div class="about-hero">
       <div>
         <div class="eyebrow">Our little story</div>
         <h1 class="section-heading">Welcome to Hapag Lokal.</h1>
+
         <p>
-          Hapag Lokal is all about bringing the comforting flavors of
-          Filipino home cooking to your everyday table.
+          Hapag Lokal brings you the familiar taste of Filipino favorites,
+          serving comforting meals that make every dining experience
+          feel like home.
         </p>
+
         <p>
           From satisfying rice meals to familiar ulam and sweet treats,
           we want every meal to feel welcoming, affordable, and worth
           remembering.
         </p>
+
         <p>
           We believe that food brings people together. That's why every
           plate is an invitation to slow down, enjoy, and share a little
           happiness.
         </p>
+
         <button class="btn" onclick="showPage('menu')">Discover Our Menu →</button>
       </div>
-      <img src="logo.png" alt="Hapag Lokal Logo">
+
+      <img src="./image/chicken%20inasal%20with%20rice.jpg"
+           alt="Chicken Inasal with Rice"
+           onerror="this.onerror=null;this.src='./image/pork%20adobo%20with%20rice.jpg'">
     </div>
   </section>
 
@@ -1084,6 +1090,7 @@ footer button {
 </main>
 
 <!-- CONTACT PAGE -->
+
 <main id="contact" class="page">
   <section class="container">
     <div class="eyebrow">We'd love to hear from you</div>
@@ -1120,6 +1127,7 @@ footer button {
 </main>
 
 <!-- CART PAGE -->
+
 <main id="cart" class="page">
   <section class="container">
     <div class="eyebrow">Your food, your way</div>
@@ -1173,6 +1181,7 @@ footer button {
 </main>
 
 <!-- RECEIPT PAGE -->
+
 <main id="receiptPage" class="page">
   <section class="container">
     <div class="receipt-page-heading">
@@ -1189,6 +1198,8 @@ footer button {
     </div>
   </section>
 </main>
+
+<!-- FOOTER -->
 
 <footer>
   <div class="footer-inner">
@@ -1221,7 +1232,9 @@ footer button {
 </footer>
 
 <script>
+
 /* MENU DATA */
+
 const rawMenu = `
 Combo Meals|Pork Adobo with Rice|75
 Combo Meals|Chicken Adobo with Rice|70
@@ -1381,9 +1394,9 @@ let activeCategory = "All";
 let currentPage = 1;
 const ITEMS_PER_PAGE = 10;
 let cart = [];
-let deliveryFee = 0;
 
 /* HELPERS */
+
 function peso(amount) {
   return "₱" + Number(amount).toFixed(2);
 }
@@ -1401,18 +1414,20 @@ function escapeHTML(value) {
 }
 
 function foodImage(name) {
-  return "./image/" + name + ".jpg";
+  return "./image/" + encodeURIComponent(name + ".jpg");
 }
 
-function imageHTML(item, className="") {
-  const fallback = "./image/filipino food.jpg";
-  return `<img class="${className}"
-    src="${foodImage(item.image)}"
-    alt="${escapeHTML(item.name)}"
-    onerror="this.onerror=null;this.src='${fallback}'">`;
+function imageHTML(item) {
+  return `
+    <img
+      src="${foodImage(item.image)}"
+      alt="${escapeHTML(item.name)}"
+      onerror="this.onerror=null;this.src='./image/pork%20adobo%20with%20rice.jpg'">
+  `;
 }
 
 /* PAGE NAVIGATION */
+
 function showPage(page) {
   document.querySelectorAll(".page").forEach(section => {
     section.classList.remove("active");
@@ -1437,6 +1452,7 @@ function toggleNav() {
 }
 
 /* SIGNATURE PICKS */
+
 function renderSignaturePicks() {
   const container = document.getElementById("signaturePicks");
 
@@ -1461,6 +1477,7 @@ function renderSignaturePicks() {
 }
 
 /* MENU FILTERS */
+
 function renderFilters() {
   const container = document.getElementById("filterList");
 
@@ -1499,7 +1516,10 @@ function renderMenu() {
   });
 
   const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE);
-  if (totalPages > 0 && currentPage > totalPages) currentPage = totalPages;
+
+  if (totalPages > 0 && currentPage > totalPages) {
+    currentPage = totalPages;
+  }
 
   const start = (currentPage - 1) * ITEMS_PER_PAGE;
   const visibleItems = filtered.slice(start, start + ITEMS_PER_PAGE);
@@ -1507,7 +1527,11 @@ function renderMenu() {
   const grid = document.getElementById("menuGrid");
 
   if (visibleItems.length === 0) {
-    grid.innerHTML = `<div class="empty-message">No food found. Try another search. ♡</div>`;
+    grid.innerHTML = `
+      <div class="empty-message">
+        No food found. Try another search. ♡
+      </div>
+    `;
   } else {
     grid.innerHTML = visibleItems.map(item => `
       <article class="food-card">
@@ -1558,6 +1582,7 @@ function renderPagination(totalPages) {
 function changePage(page) {
   currentPage = page;
   renderMenu();
+
   document.getElementById("menuGrid").scrollIntoView({
     behavior:"smooth",
     block:"start"
@@ -1565,6 +1590,7 @@ function changePage(page) {
 }
 
 /* CART */
+
 function addToCart(id) {
   const item = menuItems.find(food => food.id === id);
   if (!item) return;
@@ -1617,7 +1643,6 @@ function updateDelivery() {
   const addressField = document.getElementById("addressField");
   const addressInput = document.getElementById("customerAddress");
 
-  deliveryFee = type === "Delivery" ? 30 : 0;
   addressField.style.display = type === "Delivery" ? "block" : "none";
   addressInput.required = type === "Delivery";
 
@@ -1657,16 +1682,17 @@ function renderCart() {
 
   const subtotal = getSubtotal();
   const typeElement = document.getElementById("orderType");
-  deliveryFee = typeElement && typeElement.value === "Delivery" ? 30 : 0;
+  const fee = typeElement && typeElement.value === "Delivery" ? 30 : 0;
 
   document.getElementById("subtotal").textContent = peso(subtotal);
-  document.getElementById("deliveryFee").textContent = peso(deliveryFee);
-  document.getElementById("total").textContent = peso(subtotal + deliveryFee);
+  document.getElementById("deliveryFee").textContent = peso(fee);
+  document.getElementById("total").textContent = peso(subtotal + fee);
 
   updateCartCount();
 }
 
 /* CHECKOUT AND RECEIPT */
+
 function placeOrder(event) {
   event.preventDefault();
 
@@ -1707,6 +1733,7 @@ function placeOrder(event) {
 
   document.getElementById("receiptContent").innerHTML = `
     <h2>Hapag Lokal</h2>
+
     <div class="receipt-center">
       Sarap na Hindi Nakakaumay.<br>
       New Visayas, Panabo City, Davao del Norte<br>
@@ -1743,10 +1770,13 @@ function placeOrder(event) {
 
     ${notes ? `
       <div class="receipt-divider"></div>
-      <p style="font-size:12px;"><strong>Additional Notes:</strong> ${escapeHTML(notes)}</p>
+      <p style="font-size:12px;">
+        <strong>Additional Notes:</strong> ${escapeHTML(notes)}
+      </p>
     ` : ""}
 
     <div class="receipt-divider"></div>
+
     <div class="receipt-center">
       Thank you for choosing Hapag Lokal! ♡<br>
       We hope to serve you again soon.
@@ -1755,19 +1785,22 @@ function placeOrder(event) {
 
   cart = [];
   updateCartCount();
+
   document.getElementById("checkoutForm").reset();
-  deliveryFee = 0;
   updateDelivery();
+
   showPage("receiptPage");
 }
 
 /* INITIALIZE */
+
 document.getElementById("year").textContent = new Date().getFullYear();
 
 renderSignaturePicks();
 renderFilters();
 renderMenu();
 renderCart();
+
 </script>
 
 </body>
