@@ -327,6 +327,14 @@ header {
   margin-bottom:10px;
 }
 
+.food-description {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+  min-height:52px;
+  margin:0 0 12px;
+}
+
 .food-bottom {
   display:flex;
   justify-content:space-between;
@@ -406,15 +414,6 @@ header {
   line-height:1.9;
   margin:15px 0 23px;
 }
-
-/* FOOD DESCRIPTIONS, DISCLAIMER AND MAP */
-.food-description{color:var(--muted);font-size:11px;line-height:1.6;margin:0 0 13px}
-.food-disclaimer{background:#fff4e8;border:1px solid #efd8c1;border-radius:12px;padding:13px 16px;color:#765747;font-size:12px;line-height:1.7;margin:0 0 22px}
-.delivery-options{display:none;margin-top:8px;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fffaf8}
-.delivery-help{color:var(--muted);font-size:11px;line-height:1.6;margin-top:7px}
-.map-frame{width:100%;height:330px;border:0;border-radius:16px;margin-top:18px}
-.map-link{display:inline-block;margin-top:12px;color:var(--burgundy);font-size:12px;font-weight:700;text-decoration:none}
-@media(max-width:520px){.map-frame{height:260px}}
 
 /* MENU */
 
@@ -1041,16 +1040,14 @@ footer button {
   </section>
 
   <section class="container">
-    <div class="food-disclaimer">
-      <strong>Food Photo Disclaimer:</strong> Images displayed on the menu are for
-      illustration and reference purposes only. Actual food appearance, presentation,
-      and serving size may vary.
-    </div>
     <div class="menu-controls">
       <input class="search-box" id="menuSearch" type="search"
              placeholder="Search your favorite food..." oninput="renderMenu()">
     </div>
 
+    <p class="section-subtitle" style="margin:0 0 18px;padding:12px 15px;background:#fff;border:1px solid var(--line);border-radius:10px;">
+      <strong>Photo Disclaimer:</strong> The pictures displayed in the menu are for illustration and reference purposes only. The actual food presentation may vary.
+    </p>
     <div class="filter-list" id="filterList"></div>
     <div class="menu-grid" id="menuGrid"></div>
     <div class="pagination" id="pagination"></div>
@@ -1127,17 +1124,15 @@ footer button {
       </div>
     </div>
 
-    <div style="margin-top:35px;">
-      <div class="eyebrow">Find our location</div>
-      <h2 class="section-heading" style="font-size:30px;">Visit Hapag Lokal</h2>
-      <p class="section-subtitle">New Visayas, Panabo City, Davao del Norte, Philippines</p>
-      <iframe class="map-frame"
+    <div class="contact-card" style="margin-top:30px;">
+      <h3>📍 Find Hapag Lokal</h3>
+      <p style="margin-bottom:14px;">New Visayas, Panabo City, Davao del Norte, Philippines. The map shows the area and is not an exact business pin.</p>
+      <iframe title="Map of New Visayas, Panabo City"
         src="https://www.google.com/maps?q=New%20Visayas%2C%20Panabo%20City%2C%20Davao%20del%20Norte%2C%20Philippines&output=embed"
-        loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        title="Map showing New Visayas, Panabo City"></iframe>
-      <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=New%20Visayas%2C%20Panabo%20City%2C%20Davao%20del%20Norte%2C%20Philippines" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+        width="100%" height="320" style="border:0;border-radius:12px;" loading="lazy" allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <p style="margin-top:10px;"><a href="https://www.google.com/maps/search/?api=1&query=New%20Visayas%2C%20Panabo%20City%2C%20Davao%20del%20Norte%2C%20Philippines" target="_blank" rel="noopener">Open in Google Maps</a></p>
     </div>
-
     <div style="margin-top:30px;">
       <button class="btn" onclick="showPage('menu')">Order Something Delicious →</button>
     </div>
@@ -1167,6 +1162,7 @@ footer button {
 
         <div class="checkout-box">
           <h3>Checkout Details</h3>
+          <p class="section-subtitle" style="font-size:11px;">Delivery rates: Within Panabo – Standard ₱45 or Rush ₱60. Outside Panabo – ₱5 per kilometer.</p>
 
           <form id="checkoutForm" onsubmit="placeOrder(event)">
             <label for="customerName">Full Name</label>
@@ -1174,6 +1170,9 @@ footer button {
 
             <label for="customerPhone">Contact Number</label>
             <input id="customerPhone" type="tel" required placeholder="Enter your contact number">
+
+            <label for="customerEmail">Email Address (for your receipt)</label>
+            <input id="customerEmail" type="email" required placeholder="Enter your email address">
 
             <label for="orderType">Order Type</label>
             <select id="orderType" onchange="updateDelivery()" required>
@@ -1184,25 +1183,22 @@ footer button {
             <div id="addressField">
               <label for="customerAddress">Delivery Address</label>
               <textarea id="customerAddress" placeholder="Enter your complete address"></textarea>
-            </div>
-
-            <div class="delivery-options" id="deliveryOptions">
-              <label for="deliveryArea">Delivery Location</label>
+              <label for="deliveryArea">Delivery Area</label>
               <select id="deliveryArea" onchange="updateDelivery()">
-                <option value="within">Within Panabo City</option>
-                <option value="outside">Outside Panabo City</option>
+                <option value="Panabo">Within Panabo City</option>
+                <option value="Outside">Outside Panabo City</option>
               </select>
               <div id="deliverySpeedField">
                 <label for="deliverySpeed">Delivery Speed</label>
                 <select id="deliverySpeed" onchange="updateDelivery()">
-                  <option value="Standard">Standard — ₱45</option>
-                  <option value="Rush">Rush — ₱60</option>
+                  <option value="Standard">Standard – ₱45</option>
+                  <option value="Rush">Rush – ₱60</option>
                 </select>
               </div>
               <div id="distanceField" style="display:none;">
-                <label for="distanceKm">Distance from Hapag Lokal (kilometers)</label>
-                <input id="distanceKm" type="number" min="0.1" step="0.1" placeholder="Enter Google Maps distance in km" oninput="updateDelivery()">
-                <p class="delivery-help">Outside Panabo: ₱5 per kilometer. Distance is rounded up to the next whole kilometer (for example, 10.2 km is charged as 11 km). Check the route distance using Google Maps.</p>
+                <label for="deliveryDistance">Distance in kilometers (from Hapag Lokal)</label>
+                <input id="deliveryDistance" type="number" min="0.1" step="0.1" placeholder="Enter distance shown by Google Maps" oninput="updateDelivery()">
+                <small style="display:block;color:var(--muted);line-height:1.6;margin-top:6px;">Outside Panabo delivery is ₱5 per kilometer. Enter the distance shown by Google Maps; the fee is calculated using that distance.</small>
               </div>
             </div>
 
@@ -1229,8 +1225,10 @@ footer button {
     <div class="receipt" id="receiptContent"></div>
 
     <div class="receipt-actions">
-      <button class="btn" onclick="window.print()">Print Receipt</button>
+      <button class="btn" onclick="downloadReceiptPDF()">Download PDF Receipt</button>
+      <button class="btn btn-outline" onclick="window.print()">Print Receipt</button>
       <button class="btn btn-outline" onclick="showPage('home')">Back to Home</button>
+      <p id="emailReceiptStatus" class="section-subtitle" style="width:100%;text-align:center;"></p>
     </div>
   </section>
 </main>
@@ -1265,7 +1263,14 @@ footer button {
   </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
+/* Add your EmailJS Public Key, Service ID, and Template ID here after setup. */
+const EMAILJS_PUBLIC_KEY = "YOUR_EMAILJS_PUBLIC_KEY";
+const EMAILJS_SERVICE_ID = "YOUR_EMAILJS_SERVICE_ID";
+const EMAILJS_TEMPLATE_ID = "YOUR_EMAILJS_TEMPLATE_ID";
+
 /* MENU DATA */
 const rawMenu = `
 Combo Meals|Pork Adobo with Rice|75
@@ -1390,94 +1395,6 @@ Desserts|Leche Puto|20
 Desserts|Yema Cake Slice|30
 `.trim();
 
-const foodDescriptions = {
-  "Pork Adobo":"Tender pork simmered in soy sauce, vinegar, garlic, and spices.",
-  "Chicken Adobo":"Chicken cooked in the classic Filipino mix of soy sauce, vinegar, and garlic.",
-  "Pork Menudo":"A comforting tomato-based pork stew with vegetables.",
-  "Beef Caldereta":"A hearty beef stew simmered in a rich tomato sauce.",
-  "Pork Sinigang":"Pork in a tangy tamarind-based broth with vegetables.",
-  "Chicken Tinola":"A comforting chicken soup with ginger and vegetables.",
-  "Pork Sisig":"Chopped and seasoned pork with a savory, tangy flavor.",
-  "Fried Chicken":"Crispy fried chicken with a juicy, flavorful center.",
-  "Pork Tocino":"Sweet and savory Filipino-style pork.",
-  "Longganisa":"Filipino sausage with a sweet and savory taste.",
-  "Fried Bangus":"Milkfish cooked until golden and flavorful.",
-  "Bicol Express":"Pork simmered with coconut milk, chili, and seasonings.",
-  "Pinakbet":"A Filipino vegetable dish with a savory bagoong-based seasoning.",
-  "Chopsuey":"A colorful mix of vegetables cooked in a light savory sauce.",
-  "Ginisang Monggo":"Mung beans simmered with aromatics for a hearty Filipino dish.",
-  "Paksiw na Isda":"Fish simmered in vinegar, garlic, and traditional seasonings.",
-  "Tortang Talong":"Eggplant dipped in egg and pan-fried until golden.",
-  "Beef Tapa":"Savory seasoned beef cooked until tender.",
-  "Chicken Inasal":"Filipino-style grilled chicken with a fragrant marinade.",
-  "Pork BBQ":"Pork coated in a sweet and savory barbecue marinade.",
-  "Beef Steak":"Beef served with a savory sauce and onion flavor.",
-  "Burger Steak":"A savory burger patty served with gravy.",
-  "Shanghai":"Crispy Filipino-style spring rolls with a savory filling.",
-  "Shanghai Rolls":"Crispy Filipino-style spring rolls with a savory filling.",
-  "Pork Liempo":"Pork belly cooked for a satisfying, savory bite.",
-  "Chicken Curry":"Chicken simmered in a creamy, gently spiced curry sauce.",
-  "Lechon Kawali":"Crispy pork belly with a tender and flavorful center.",
-  "Ginataang Manok":"Chicken simmered in creamy coconut milk and seasonings.",
-  "Pork Steak":"Pork cooked in a savory sauce with onion flavor.",
-  "Laing":"Taro leaves simmered in creamy coconut milk and spices.",
-  "Dinuguan":"A traditional savory pork stew with a rich sauce.",
-  "Ginisang Ampalaya":"Bitter melon sautéed with simple savory seasonings.",
-  "Ginisang Repolyo":"Cabbage sautéed until tender with savory aromatics.",
-  "Fish Fillet":"Boneless fish pieces cooked until tender and flavorful.",
-  "Pork Embutido":"Filipino-style savory pork meatloaf.",
-  "Ginisang Togue":"Sautéed mung bean sprouts with a light savory flavor.",
-  "Ginataang Kalabasa":"Squash simmered in creamy coconut milk.",
-  "Steamed Rice":"Freshly cooked, fluffy steamed rice.",
-  "Garlic Rice":"Rice sautéed with fragrant garlic.",
-  "Fried Rice":"Rice stir-fried for a simple savory side.",
-  "Java Rice":"Seasoned rice with a warm, savory flavor.",
-  "Extra Rice":"An extra serving of freshly cooked rice.",
-  "Adobo Rice":"Rice tossed with savory adobo-inspired flavors.",
-  "Egg Fried Rice":"Fried rice mixed with egg.",
-  "Shanghai Rice":"A rice meal paired with Shanghai flavors.",
-  "Sisig Rice":"A satisfying rice serving with savory sisig flavors.",
-  "Tapa Rice":"A rice meal paired with Filipino-style beef tapa.",
-  "Yang Chow Rice":"Flavorful fried rice with mixed ingredients.",
-  "Plain Rice Bowl":"A simple serving of steamed rice.",
-  "Bottled Water":"A refreshing bottle of drinking water.",
-  "Iced Tea":"A chilled tea drink, perfect with a meal.",
-  "Calamansi Juice":"A refreshing citrus drink with calamansi flavor.",
-  "Pineapple Juice":"A sweet and tangy pineapple-flavored drink.",
-  "Orange Juice":"A refreshing orange-flavored drink.",
-  "Gulaman Drink":"A sweet, chilled Filipino drink with gulaman.",
-  "Soft Drinks":"A chilled carbonated drink.",
-  "Buko Juice":"A refreshing coconut drink.",
-  "Lemonade":"A cool, sweet-and-tangy lemon drink.",
-  "Iced Coffee":"Coffee served chilled over ice.",
-  "Cucumber Lemonade":"A refreshing blend of cucumber and lemon flavors.",
-  "Melon Juice":"A cool, sweet melon-flavored drink.",
-  "Avocado Shake":"A creamy, chilled avocado drink.",
-  "Mango Shake":"A creamy, chilled mango drink.",
-  "Caramel Leche Flan":"A smooth Filipino custard dessert topped with caramel.",
-  "Halo-Halo":"A chilled Filipino dessert with sweet ingredients and shaved ice.",
-  "Mais con Yelo":"A refreshing dessert with sweet corn, milk, and shaved ice.",
-  "Filipino Fruit Salad":"A sweet and creamy fruit dessert.",
-  "Mango Float":"A chilled layered dessert with mango, cream, and biscuits.",
-  "Banana Cue":"Banana coated in caramelized sugar.",
-  "Turon":"A crispy Filipino banana roll with a sweet filling.",
-  "Camote Cue":"Sweet potato coated in caramelized sugar.",
-  "Ube Halaya":"A creamy Filipino dessert made with purple yam.",
-  "Ginataang Bilo-Bilo":"A sweet coconut milk dessert with chewy rice balls.",
-  "Cassava Cake":"A soft Filipino cake made with cassava.",
-  "Puto":"Soft and fluffy Filipino steamed rice cakes.",
-  "Kutsinta":"Chewy Filipino steamed cakes with a delicate sweetness.",
-  "Maja Blanca":"A creamy Filipino coconut pudding.",
-  "Bibingka":"A soft Filipino rice cake with a lightly sweet flavor.",
-  "Palitaw":"Soft rice cakes traditionally served with sweet toppings.",
-  "Banana Fritters":"Banana pieces cooked in a light, golden coating.",
-  "Ube Cheese Pandesal":"Soft bread rolls with ube flavor and a cheese filling.",
-  "Buko Pie Slice":"A slice of Filipino coconut pie.",
-  "Chocolate Brownies":"Rich, chocolate-flavored baked squares.",
-  "Leche Puto":"Soft steamed puto with leche flan flavor.",
-  "Yema Cake Slice":"A soft cake slice with a sweet yema-inspired topping."
-};
-
 const menuItems = rawMenu.split("\n")
   .map(line => line.trim())
   .filter(Boolean)
@@ -1488,8 +1405,7 @@ const menuItems = rawMenu.split("\n")
       category:parts[0],
       name:parts[1],
       price:Number(parts[2]),
-      image:parts[1],
-      description:foodDescriptions[parts[1]] || "A Filipino favorite prepared to bring comforting, satisfying flavor to your meal."
+      image:parts[1]
     };
   });
 
@@ -1532,6 +1448,36 @@ function escapeHTML(value) {
       "'":"&#039;"
     }[char];
   });
+}
+
+function foodDescription(name) {
+  const descriptions = {
+    "Pork Adobo with Rice":"Tender pork simmered in soy sauce, vinegar, garlic, and spices, served with rice.",
+    "Chicken Adobo with Rice":"Chicken braised in a savory Filipino blend of soy sauce, vinegar, garlic, and seasonings, served with rice.",
+    "Pork Menudo with Rice":"A comforting pork stew cooked in tomato sauce with vegetables, served with rice.",
+    "Beef Caldereta with Rice":"A hearty beef stew simmered in a rich tomato-based sauce with vegetables, served with rice.",
+    "Pork Sinigang with Rice":"Pork in a comforting sour tamarind broth with vegetables, served with rice.",
+    "Chicken Tinola with Rice":"A light ginger-based chicken soup with vegetables, served with rice.",
+    "Pork Sisig with Rice":"Savory chopped pork seasoned with onions and spices, served with rice.",
+    "Fried Chicken with Rice":"Crispy fried chicken served with a filling portion of rice.",
+    "Chicken Inasal with Rice":"Filipino-style grilled chicken marinated with citrus, garlic, and spices, served with rice.",
+    "Beef Tapa with Rice":"Marinated beef cooked until savory and tender, served with rice.",
+    "Pork BBQ with Rice":"Grilled pork barbecue glazed with a sweet and savory marinade, served with rice.",
+    "Caramel Leche Flan":"A smooth and creamy Filipino custard dessert topped with caramel syrup.",
+    "Halo-Halo":"A refreshing Filipino dessert with sweet ingredients, shaved ice, and milk.",
+    "Mango Float":"A chilled dessert layered with sweet mangoes, cream, and graham crackers.",
+    "Steamed Rice":"Soft, freshly cooked steamed rice, a simple pairing for your favorite ulam.",
+    "Garlic Rice":"Fragrant rice sautéed with garlic for a flavorful side."
+  };
+  if (descriptions[name]) return descriptions[name];
+  const item = menuItems.find(food => food.name === name);
+  const category = item ? item.category : "";
+  const base = name.replace(/ with Rice$/i, "");
+  if (category === "Drinks") return "A refreshing " + base.toLowerCase() + " to enjoy with your meal.";
+  if (category === "Desserts") return "A sweet Filipino-inspired treat, perfect for finishing your meal.";
+  if (category === "Rice") return "A satisfying rice serving that pairs well with your favorite dishes.";
+  if (category === "Combo Meals") return "A satisfying serving of " + base.toLowerCase() + " paired with rice.";
+  return "A comforting Filipino-style " + base.toLowerCase() + ", prepared for a satisfying meal.";
 }
 
 function foodImage(name) {
@@ -1584,7 +1530,7 @@ function renderSignaturePicks() {
         <div class="food-info">
           <div class="food-category">${escapeHTML(item.category)}</div>
           <h3>${escapeHTML(item.name)}</h3>
-          <p class="food-description">${escapeHTML(item.description)}</p>
+          <p class="food-description">${escapeHTML(foodDescription(item.name))}</p>
           <div class="food-bottom">
             <span class="price">${peso(item.price)}</span>
             <button class="add-btn" onclick="addToCart(${item.id})">+ Add to Cart</button>
@@ -1650,7 +1596,7 @@ function renderMenu() {
         <div class="food-info">
           <div class="food-category">${escapeHTML(item.category)}</div>
           <h3>${escapeHTML(item.name)}</h3>
-          <p class="food-description">${escapeHTML(item.description)}</p>
+          <p class="food-description">${escapeHTML(foodDescription(item.name))}</p>
           <div class="food-bottom">
             <span class="price">${peso(item.price)}</span>
             <button class="add-btn" onclick="addToCart(${item.id})">+ Add to Cart</button>
@@ -1749,36 +1695,27 @@ function getSubtotal() {
 }
 
 function calculateDeliveryFee() {
-  const orderType = document.getElementById("orderType").value;
-  if (orderType !== "Delivery") return 0;
-
+  const type = document.getElementById("orderType").value;
+  if (type !== "Delivery") return 0;
   const area = document.getElementById("deliveryArea").value;
-  if (area === "within") {
+  if (area === "Panabo") {
     return document.getElementById("deliverySpeed").value === "Rush" ? 60 : 45;
   }
-
-  const distance = Number(document.getElementById("distanceKm").value);
-  if (!Number.isFinite(distance) || distance <= 0) return 0;
-  return Math.ceil(distance) * 5;
+  const distance = Number(document.getElementById("deliveryDistance").value);
+  return distance > 0 ? distance * 5 : 0;
 }
 
 function updateDelivery() {
   const type = document.getElementById("orderType").value;
   const addressField = document.getElementById("addressField");
   const addressInput = document.getElementById("customerAddress");
-  const options = document.getElementById("deliveryOptions");
   const area = document.getElementById("deliveryArea").value;
-  const speedField = document.getElementById("deliverySpeedField");
-  const distanceField = document.getElementById("distanceField");
-  const distanceInput = document.getElementById("distanceKm");
-
   addressField.style.display = type === "Delivery" ? "block" : "none";
-  options.style.display = type === "Delivery" ? "block" : "none";
   addressInput.required = type === "Delivery";
-  speedField.style.display = area === "within" ? "block" : "none";
-  distanceField.style.display = area === "outside" ? "block" : "none";
-  distanceInput.required = type === "Delivery" && area === "outside";
-
+  document.getElementById("distanceField").style.display =
+    type === "Delivery" && area === "Outside" ? "block" : "none";
+  document.getElementById("deliverySpeedField").style.display =
+    type === "Delivery" && area === "Panabo" ? "block" : "none";
   deliveryFee = calculateDeliveryFee();
   renderCart();
 }
@@ -1815,7 +1752,8 @@ function renderCart() {
   }
 
   const subtotal = getSubtotal();
-  deliveryFee = calculateDeliveryFee();
+  const typeElement = document.getElementById("orderType");
+  deliveryFee = typeElement ? calculateDeliveryFee() : 0;
 
   document.getElementById("subtotal").textContent = peso(subtotal);
   document.getElementById("deliveryFee").textContent = peso(deliveryFee);
@@ -1825,9 +1763,92 @@ function renderCart() {
 }
 
 /* CHECKOUT AND RECEIPT */
-function placeOrder(event) {
-  event.preventDefault();
+function receiptText(order) {
+  const lines = [
+    "HAPAG LOKAL",
+    "Sarap na Hindi Nakakaumay.",
+    "New Visayas, Panabo City, Davao del Norte",
+    "0926 032 1553 | hapaglokal@gmail.com",
+    "",
+    "ORDER RECEIPT",
+    "Order ID: " + order.orderId,
+    "Date: " + order.orderDate,
+    "Customer: " + order.name,
+    "Contact: " + order.phone,
+    "Email: " + order.email,
+    "Order Type: " + order.type,
+    order.type === "Delivery" ? "Address: " + order.address : "Pickup",
+    order.type === "Delivery" ? "Delivery Area: " + order.deliveryArea : "",
+    order.type === "Delivery" ? "Delivery Option: " + order.deliveryMethod : "",
+    "",
+    "ORDER DETAILS",
+    ...order.items.map(item => item.name + " x " + item.quantity + " - " + peso(item.price * item.quantity)),
+    "",
+    "Subtotal: " + peso(order.subtotal),
+    "Delivery Fee: " + peso(order.fee),
+    "TOTAL: " + peso(order.total),
+    order.notes ? "Additional Notes: " + order.notes : "",
+    "",
+    "Thank you for choosing Hapag Lokal!"
+  ];
+  return lines.filter(Boolean).join("\n");
+}
 
+function downloadReceiptPDF() {
+  if (!window.lastHapagOrder) {
+    alert("No receipt is available yet.");
+    return;
+  }
+  if (!window.jspdf || !window.jspdf.jsPDF) {
+    alert("The PDF tool could not load. Please check your internet connection.");
+    return;
+  }
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({unit:"mm",format:"a4"});
+  const lines = doc.splitTextToSize(receiptText(window.lastHapagOrder), 175);
+  let y = 18;
+  lines.forEach(line => {
+    if (y > 280) { doc.addPage(); y = 18; }
+    doc.text(line, 18, y);
+    y += 7;
+  });
+  doc.save("Hapag-Lokal-Receipt-" + window.lastHapagOrder.orderId + ".pdf");
+}
+
+async function sendReceiptEmail(order) {
+  const status = document.getElementById("emailReceiptStatus");
+  const configured = EMAILJS_PUBLIC_KEY !== "YOUR_EMAILJS_PUBLIC_KEY" &&
+    EMAILJS_SERVICE_ID !== "YOUR_EMAILJS_SERVICE_ID" &&
+    EMAILJS_TEMPLATE_ID !== "YOUR_EMAILJS_TEMPLATE_ID";
+  if (!configured || !window.emailjs) {
+    status.textContent = "PDF receipt is ready. Email sending still needs EmailJS setup (Public Key, Service ID, and Template ID).";
+    return;
+  }
+  try {
+    emailjs.init({publicKey:EMAILJS_PUBLIC_KEY});
+    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+      to_email:order.email,
+      customer_name:order.name,
+      order_id:order.orderId,
+      order_date:order.orderDate,
+      order_type:order.type,
+      delivery_address:order.address || "Pickup",
+      items:order.items.map(item => `${item.name} x ${item.quantity} - ${peso(item.price * item.quantity)}`).join("\n"),
+      subtotal:peso(order.subtotal),
+      delivery_fee:peso(order.fee),
+      total:peso(order.total),
+      additional_notes:order.notes || "None",
+      receipt_text:receiptText(order)
+    });
+    status.textContent = "Receipt email sent successfully to " + order.email + ".";
+  } catch (error) {
+    console.error("EmailJS error:", error);
+    status.textContent = "PDF receipt is ready, but the email could not be sent. Please check the EmailJS settings.";
+  }
+}
+
+async function placeOrder(event) {
+  event.preventDefault();
   if (cart.length === 0) {
     alert("Your cart is empty. Please add items first.");
     return;
@@ -1835,43 +1856,46 @@ function placeOrder(event) {
 
   const name = document.getElementById("customerName").value.trim();
   const phone = document.getElementById("customerPhone").value.trim();
+  const email = document.getElementById("customerEmail").value.trim();
   const type = document.getElementById("orderType").value;
   const address = document.getElementById("customerAddress").value.trim();
   const notes = document.getElementById("orderNotes").value.trim();
 
-  if (!name || !phone) {
-    alert("Please complete your name and contact number.");
+  if (!name || !phone || !email) {
+    alert("Please complete your name, contact number, and email address.");
     return;
   }
-
   if (type === "Delivery" && !address) {
     alert("Please enter your delivery address.");
     return;
   }
 
   const area = document.getElementById("deliveryArea").value;
-  const speed = document.getElementById("deliverySpeed").value;
-  const distance = Number(document.getElementById("distanceKm").value);
-
-  if (type === "Delivery" && area === "outside" &&
-      (!Number.isFinite(distance) || distance <= 0)) {
-    alert("Please enter a valid Google Maps distance in kilometers for an outside-Panabo delivery.");
+  const distance = Number(document.getElementById("deliveryDistance").value);
+  if (type === "Delivery" && area === "Outside" && (!distance || distance <= 0)) {
+    alert("Please enter the distance in kilometers for an address outside Panabo.");
     return;
   }
 
   const orderId = "HL-" + Date.now().toString().slice(-7);
   const orderDate = new Date().toLocaleString("en-PH");
-
   const subtotal = getSubtotal();
-  const fee = calculateDeliveryFee();
+  const fee = type === "Delivery" ? calculateDeliveryFee() : 0;
   const total = subtotal + fee;
-  const deliveryDetails = type === "Delivery"
-    ? (area === "within"
-      ? speed + " Delivery (within Panabo)"
-      : "Outside Panabo (" + Math.ceil(distance) + " km × ₱5/km)")
-    : "Pickup";
+  const deliveryArea = type === "Delivery" ? area : "Pickup";
+  const deliveryMethod = type !== "Delivery" ? "Free" :
+    area === "Outside" ? `${distance} km × ₱5/km` :
+    document.getElementById("deliverySpeed").value;
 
-  const itemRows = cart.map(item => `
+  const order = {
+    orderId, orderDate, name, phone, email, type, address, notes,
+    deliveryArea, deliveryMethod, distance,
+    items:cart.map(item => ({name:item.name,quantity:item.quantity,price:item.price})),
+    subtotal, fee, total
+  };
+  window.lastHapagOrder = order;
+
+  const itemRows = order.items.map(item => `
     <div class="receipt-row">
       <span>${escapeHTML(item.name)} × ${item.quantity}</span>
       <strong>${peso(item.price * item.quantity)}</strong>
@@ -1886,45 +1910,28 @@ function placeOrder(event) {
       0926 032 1553<br>
       hapaglokal@gmail.com
     </div>
-
     <div class="receipt-divider"></div>
-
     <div class="receipt-row"><span>Order ID</span><strong>${escapeHTML(orderId)}</strong></div>
     <div class="receipt-row"><span>Date</span><strong>${escapeHTML(orderDate)}</strong></div>
     <div class="receipt-row"><span>Customer</span><strong>${escapeHTML(name)}</strong></div>
     <div class="receipt-row"><span>Contact</span><strong>${escapeHTML(phone)}</strong></div>
+    <div class="receipt-row"><span>Email</span><strong>${escapeHTML(email)}</strong></div>
     <div class="receipt-row"><span>Order Type</span><strong>${escapeHTML(type)}</strong></div>
-    <div class="receipt-row"><span>Delivery Option</span><strong>${escapeHTML(deliveryDetails)}</strong></div>
-
     ${type === "Delivery" ? `
-      <div class="receipt-row">
-        <span>Address</span>
-        <strong>${escapeHTML(address)}</strong>
-      </div>
+      <div class="receipt-row"><span>Address</span><strong>${escapeHTML(address)}</strong></div>
+      <div class="receipt-row"><span>Delivery Area</span><strong>${escapeHTML(area === "Panabo" ? "Within Panabo City" : "Outside Panabo City")}</strong></div>
+      <div class="receipt-row"><span>Delivery Option</span><strong>${escapeHTML(deliveryMethod)}</strong></div>
     ` : ""}
-
     <div class="receipt-divider"></div>
     <strong>ORDER DETAILS</strong>
     ${itemRows}
-
     <div class="receipt-divider"></div>
-
     <div class="receipt-row"><span>Subtotal</span><strong>${peso(subtotal)}</strong></div>
     <div class="receipt-row"><span>Delivery Fee</span><strong>${peso(fee)}</strong></div>
-    <div class="receipt-row" style="font-size:17px;">
-      <strong>Total</strong><strong>${peso(total)}</strong>
-    </div>
-
-    ${notes ? `
-      <div class="receipt-divider"></div>
-      <p style="font-size:12px;"><strong>Additional Notes:</strong> ${escapeHTML(notes)}</p>
-    ` : ""}
-
+    <div class="receipt-row" style="font-size:17px;"><strong>Total</strong><strong>${peso(total)}</strong></div>
+    ${notes ? `<div class="receipt-divider"></div><p style="font-size:12px;"><strong>Additional Notes:</strong> ${escapeHTML(notes)}</p>` : ""}
     <div class="receipt-divider"></div>
-    <div class="receipt-center">
-      Thank you for choosing Hapag Lokal! ♡<br>
-      We hope to serve you again soon.
-    </div>
+    <div class="receipt-center">Thank you for choosing Hapag Lokal! ♡<br>We hope to serve you again soon.</div>
   `;
 
   cart = [];
@@ -1933,6 +1940,8 @@ function placeOrder(event) {
   deliveryFee = 0;
   updateDelivery();
   showPage("receiptPage");
+  downloadReceiptPDF();
+  await sendReceiptEmail(order);
 }
 
 /* INITIALIZE */
@@ -1942,6 +1951,7 @@ renderSignaturePicks();
 renderFilters();
 renderMenu();
 renderCart();
+updateDelivery();
 </script>
 
 </body>
